@@ -231,7 +231,7 @@ pre.msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);b
 .work{background:var(--deep2)}
 .work .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
 .proj{background:var(--bg);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
-.proj svg,.proj video,.proj img{display:block;width:100%;height:auto;aspect-ratio:320/170;object-fit:cover;background:#000}
+.proj svg,.proj video,.proj img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#000}
 .proj div{padding:16px 18px}
 .proj b{font:700 18px Archivo,sans-serif;display:block}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;margin:8px 0 6px;background:var(--sun);color:#fff}
@@ -300,10 +300,11 @@ const LOT=['Yes, titled lot','Yes, still processing','Not yet'];
 const PLANQ=['Not yet, help me design','I have a sketch','I have a full plan'];
 const WHEN=['Within 3 months','3–6 months','6–12 months','Just planning'];
 const PROJECTS=[
- {t:'2-storey residential house',l:'Sto. Domingo, Ilocos Sur',s:'Completed Sept 2026',d:'Full design-and-build of a modern family home, from structure to finishing.',done:1,v:'media/sto-domingo.mp4',img:'media/sto-domingo.jpg'},
+ {t:'2-storey residential house',l:'Sto. Domingo, Ilocos Sur',s:'Completed Sept 2026',d:'Full design-and-build of a modern family home, from structure to finishing.',done:1,v:'media/sto-domingo.mp4',img:'media/sto-domingo.jpg',pos:'40% 50%'},
+ {t:'2-storey residential house',l:'San Juan, Ilocos Sur',s:'Recent project',d:'Modern two-storey home with a wide roof overhang, large glass windows and a bold accent facade.',done:1,v:'media/san-juan.mp4',img:'media/san-juan.jpg',pos:'50% 60%'},
  {t:'Two-level residence',l:'Marcos, Ilocos Norte',s:'Floor planning',d:'Custom floor plans being prepared for the client\'s lot and family needs.'},
  {t:'2-storey residence',l:'Ilocos Sur',s:'Estimate and presentation',d:'Detailed cost estimate done; design presentation with the owners.'},
- {t:'Perimeter fence improvement',l:'Ilocos Sur',s:'Completed Sept 2026',d:'Fence upgrade completed and turned over to the owner.',done:1}
+ {t:'Perimeter fence improvement',l:'Ilocos Sur',s:'Completed Sept 2026',d:'Fence upgrade completed and turned over to the owner.',done:1,fence:1}
 ];
 const FAQS=[
  ['How much does it cost to build a house?','It depends mainly on floor area and finish level. Use the planner above for an indicative range; after the consultation we give you an itemized quotation for your actual plan.'],
@@ -338,9 +339,9 @@ calc();
 $('tierCards').innerHTML=TIERS.map(t=>`<div class="tier ${t.id==='mid'?'hot':''}"><h3>${t.name}</h3><div class="p">${peso(t.lo)}–${peso(t.hi)} <small>/ sqm</small></div><ul>${t.items.map(i=>`<li>${i}</li>`).join('')}</ul><a class="btn ${t.id==='mid'?'':'alt'}" href="#plan" data-tier="${t.id}">Estimate with ${t.name}</a></div>`).join('');
 document.querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',()=>{const r=document.querySelector(`input[name=ti][value=${b.dataset.tier}]`);if(r){r.checked=true;calc();show(0)}}));
 
-const house=(c,roof,two)=>`<svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="${c}"/><circle cx="250" cy="52" r="22" fill="#ffd773"/><rect y="132" width="320" height="38" fill="#101010"/>${two?`<rect x="110" y="48" width="110" height="42" fill="#fbf9f5"/><path d="M98 50 165 18 232 50Z" fill="${roof}"/>`:''}<rect x="80" y="88" width="160" height="46" fill="#f2efe9"/>${two?'':`<path d="M70 90 160 52 250 90Z" fill="${roof}"/>`}<rect x="74" y="86" width="172" height="6" fill="${roof}"/><rect x="100" y="98" width="42" height="24" fill="#ffd27a"/><rect x="170" y="100" width="22" height="34" fill="#7a4a2f"/>${two?'<rect x="125" y="58" width="32" height="22" fill="#ffd27a"/><rect x="175" y="58" width="32" height="22" fill="#ffd27a"/>':''}</svg>`;
-const fence=`<svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#e9e9e9"/><rect y="132" width="320" height="38" fill="#101010"/><rect x="0" y="92" width="320" height="42" fill="#d9d4cb"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${10+i*46}" y="80" width="14" height="54" fill="#bdb6ab"/>`).join('')}<rect y="88" width="320" height="6" fill="#d10a0a"/></svg>`;
-$('projects').innerHTML=PROJECTS.map((p,i)=>`<article class="proj">${p.v?`<video src="${p.v}" poster="${p.img}" autoplay muted loop playsinline preload="metadata" aria-label="${p.t} at night"></video>`:i===3?fence:house(['#1a1a1a','#e9e9e9','#2b2b2b'][i%3],'#d10a0a',true)}<div><b>${p.t}</b><span class="tag ${p.done?'':'ip'}">${p.s}</span><p>${p.l}. ${p.d}</p></div></article>`).join('');
+const house=(c,roof,two)=>`<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="170" fill="${c}"/><circle cx="250" cy="52" r="22" fill="#ffd773"/><rect y="132" width="320" height="38" fill="#101010"/>${two?`<rect x="110" y="48" width="110" height="42" fill="#fbf9f5"/><path d="M98 50 165 18 232 50Z" fill="${roof}"/>`:''}<rect x="80" y="88" width="160" height="46" fill="#f2efe9"/>${two?'':`<path d="M70 90 160 52 250 90Z" fill="${roof}"/>`}<rect x="74" y="86" width="172" height="6" fill="${roof}"/><rect x="100" y="98" width="42" height="24" fill="#ffd27a"/><rect x="170" y="100" width="22" height="34" fill="#7a4a2f"/>${two?'<rect x="125" y="58" width="32" height="22" fill="#ffd27a"/><rect x="175" y="58" width="32" height="22" fill="#ffd27a"/>':''}</svg>`;
+const fence=`<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="170" fill="#e9e9e9"/><rect y="132" width="320" height="38" fill="#101010"/><rect x="0" y="92" width="320" height="42" fill="#d9d4cb"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${10+i*46}" y="80" width="14" height="54" fill="#bdb6ab"/>`).join('')}<rect y="88" width="320" height="6" fill="#d10a0a"/></svg>`;
+$('projects').innerHTML=PROJECTS.map((p,i)=>`<article class="proj">${p.v?`<video src="${p.v}" poster="${p.img}" autoplay muted loop playsinline preload="metadata" style="object-position:${p.pos||'50% 50%'}" aria-label="${p.t} in ${p.l}"></video>`:p.fence?fence:house(['#1a1a1a','#e9e9e9','#2b2b2b'][i%3],'#d10a0a',true)}<div><b>${p.t}</b><span class="tag ${p.done?'':'ip'}">${p.s}</span><p>${p.l}. ${p.d}</p></div></article>`).join('');
 
 $('faqs').innerHTML=FAQS.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
